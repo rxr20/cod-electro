@@ -54,8 +54,7 @@ A few patterns visible in the charts:
 - Weekday demand is generally higher than weekend demand, with strong evening peaks.
 - Consumption and total production tend to move in similar patterns; monthly demand also varies seasonally.
 
-<details>
-<summary>View selected EDA charts</summary>
+
 
 **Consumption and production over time**
 
@@ -77,7 +76,7 @@ A few patterns visible in the charts:
 
 ![Average consumption for each calendar month](public/resources/img/nivel-consum-lunar.jpg)
 
-</details>
+
 
 ## Preprocessing and features
 
