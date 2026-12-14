@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API · Cod Electro</title>
+  <link rel="stylesheet" href="./resources/style.css">
+</head>
+<body class="api-body">
+  <header class="topbar">
+    <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Cod Electro — Acasă"><span class="brand-bolt" aria-hidden="true">⚡</span><span>Cod Electro</span></a>
+    <nav class="topnav" aria-label="Navigare principală">
+      <a href="./prezentare.html">Prezentare</a>
+      <a href="./resources/result.json" target="_blank" rel="noopener">JSON</a>
+      <a href="./api.html" aria-current="page">API</a>
+      <a href="https://github.com/rxr20/Simple-Machine-Learning-Public-Datasets" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    </div>
+  </header>
+  <main class="api-page">
+    <p class="api-eyebrow">REST API · JSON</p>
+    <h1>API Cod Electro</h1>
+    <p class="api-lead">Două endpoint-uri simple pentru starea serviciului și ultima prognoză de consum.</p>
+    <div class="api-table-wrap">
+      <table class="api-table">
+        <thead><tr><th>Tip</th><th>Endpoint</th><th>Ce face</th><th>Exemplu de răspuns</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="api-method">GET</span></td>
+            <td><a class="api-route" href="/api/v1/status" target="_blank" rel="noopener">/api/v1/status ↗</a></td>
+            <td>Confirmă că serviciul funcționează și returnează ora răspunsului.</td>
+            <td><pre id="statusExample">Se încarcă răspunsul…</pre></td>
+          </tr>
+          <tr>
+            <td><span class="api-method">GET</span></td>
+            <td><a class="api-route" href="/api/v1/latest" target="_blank" rel="noopener">/api/v1/latest ↗</a></td>
+            <td>Returnează ultima prognoză, intervalul orar, ziua, codul și recomandarea.</td>
+            <td><pre id="latestExample">Se încarcă răspunsul…</pre></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="api-footnote">Toate răspunsurile sunt JSON. Valorile de prag și recomandările sunt configurate în <code>resources/config.json</code>.</p>
+  </main>
+  <script>
+    async function showExample(path, elementId) {
+      const target = document.getElementById(elementId);
+      try {
+        const response = await fetch(path, { cache: "no-store" });
+        target.textContent = JSON.stringify(await response.json(), null, 2);
+      } catch (error) {
+        target.textContent = "Nu s-a putut încărca răspunsul API.";
+      }
+    }
+    showExample("/api/v1/status", "statusExample");
+    showExample("/api/v1/latest", "latestExample");
+  </script>
+</body>
+</html>

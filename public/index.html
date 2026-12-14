@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <title>Recomandare energie electrică</title>
+  <link rel="stylesheet" href="./resources/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Cod Electro — Acasă"><span class="brand-bolt" aria-hidden="true">⚡</span><span>Cod Electro</span></a>
+    <nav class="topnav" aria-label="Navigare principală">
+      <a href="./prezentare.html">Prezentare</a>
+      <a href="./resources/result.json" target="_blank" rel="noopener">JSON</a>
+      <a href="./api.html">API</a>
+      <a href="https://github.com/rxr20/Simple-Machine-Learning-Public-Datasets" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    </div>
+  </header>
+  <main aria-live="polite">
+    <h1>Recomandare energie electrică</h1>
+    <p class="period" id="period">Se încarcă intervalul prognozat…</p>
+    <section class="status-card" id="statusCard">
+      <p class="loading" id="loading">Se încarcă prognoza…</p>
+      <div id="statusContent" hidden>
+        <div class="status-panel" id="statusPanel">
+          <h2 class="status-name" id="statusName"></h2>
+          <p class="status-subtitle" id="statusSubtitle"></p>
+        </div>
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 320 210" role="img" aria-label="Indicator semicircular al consumului estimat">
+            <path class="gauge-track" d="M45 150 A115 115 0 0 1 275 150" />
+            <path class="gauge-segment" id="gaugeGreen" stroke="#188038" />
+            <path class="gauge-segment" id="gaugeYellow" stroke="#f9ab00" />
+            <path class="gauge-segment" id="gaugeOrange" stroke="#e37400" />
+            <path class="gauge-segment" id="gaugeRed" stroke="#d93025" />
+            <g id="gaugeNeedle" class="gauge-needle" transform="rotate(-90 160 150)">
+              <path d="M160 150 L160 54" />
+            </g>
+            <circle class="gauge-pivot" cx="160" cy="150" r="8" />
+            <text class="gauge-value" id="gaugeValue" x="160" y="184" text-anchor="middle">0</text>
+            <text class="gauge-unit" x="160" y="200" text-anchor="middle">MW</text>
+          </svg>
+          <div class="gauge-scale"><span id="gaugeMinLabel">4000 MW</span><span id="gaugeMaxLabel">9000 MW</span></div>
+        </div>
+        <p class="recommendation"><strong>Recomandare:</strong> <span id="recommendation"></span></p>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </section>
+  </main>
+  <footer class="disclaimer">Aceste date au caracter orientativ.</footer>
+  <script src="./resources/script.js?v=20261214-3"></script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Slide de prezentare pentru proiectul de curs Machine Learning despre prognoza consumului de energie.">
+<title>Prognoza consumului de energie · Proiect ML</title>
+<link rel="stylesheet" href="./resources/style_presentation.css">
+</head>
+<body>
+<div class="presentation-timer" id="presentation-timer" role="timer" aria-label="Timp rămas din prezentare">15:00</div>
+<main class="slide active" id="slide" aria-label="Slide 1 din 24">
+<div class="wrap">
+
+<div class="hero">
+<div>
+<h1>Prognoza consumului de energie în <em>următoarea oră</em></h1>
+<p class="subtitle">Sistem de recomandare pentru economii energetice</p>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="visual-label">t + 1 oră<span>o singură valoare prognozată</span></div>
+<svg viewBox="0 0 520 230" preserveAspectRatio="none">
+<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#52e0c3" stop-opacity=".24"/><stop offset="1" stop-color="#52e0c3" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 166 C36 151 43 171 78 151 S123 138 153 145 S199 111 230 127 S273 156 306 124 S353 98 384 113 S430 91 458 105 S491 87 520 66 L520 230 L0 230Z" fill="url(#area)"/>
+<path d="M0 166 C36 151 43 171 78 151 S123 138 153 145 S199 111 230 127 S273 156 306 124 S353 98 384 113 S430 91 458 105 S491 87 520 66" fill="none" stroke="#52e0c3" stroke-width="4" stroke-linecap="round"/>
+<path d="M420 80 L520 66" fill="none" stroke="#79c7f1" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+<circle cx="420" cy="80" r="6" fill="#52e0c3"/><circle cx="520" cy="66" r="7" fill="#79c7f1"/>
+</svg>
+</div>
+</div>
+
+<div class="steps">
+<article class="card"><div class="num">01</div><div><h2>Prognoză pe o oră</h2><p>Modelul estimează consumul pentru ora următoare și returnează o valoare în MW.</p></div></article>
+<article class="card"><div class="num">02</div><div><h2>Recomandare vizuală</h2><p>Un mini-site compară prognoza cu praguri configurate și afișează Cod Verde, Galben sau Roșu.</p></div></article>
+<article class="card"><div class="num">03</div><div><h2>API</h2><p>API-ul pune la dispoziție datele proiectului pentru mini-site și alte aplicații.</p></div></article>
+</div>
+</div>
+</main>
+<main class="slide" id="slide-problema" aria-label="Slide 2 din 24">
+<div class="problem-wrap">
+<h1 class="problem-title">Problema</h1>
+<div class="problem-grid">
+<div class="problem-images">
+<figure><img src="./resources/img/context-apel-consum.jpg" alt="Captură de știre despre apelul de reducere a consumului de energie seara"><figcaption>Apel public pentru reducerea consumului</figcaption></figure>
+<figure><img src="./resources/img/context-risc-blackout.jpg" alt="Captură de știre despre riscul de blackout în România"><figcaption>Îngrijorări privind presiunea asupra sistemului</figcaption></figure>
+</div>
+<div class="problem-points">
+<div class="problem-point"><div class="num">01</div><p>În orele de vârf, consumul și presiunea asupra sistemului energetic cresc.</p></div>
+<div class="problem-point"><div class="num">02</div><p>În perioade dificile, autoritățile pot recomanda reducerea consumului în anumite intervale.</p></div>
+<div class="problem-point"><div class="num">03</div><p>Recomandări precum „seara” sunt vagi: nu precizează clar când să reducem consumul.</p></div>
+</div>
+</div>
+</div>
+</main><main class="slide" id="slide-scop" aria-label="Slide 3 din 24">
+<div class="purpose-wrap">
+<h1 class="problem-title">Scopul proiectului</h1>
+<div class="purpose-steps">
+<article class="purpose-card"><div class="purpose-label"><span>01</span> PASUL 1</div><p>Folosind inteligența artificială, proiectul estimează nivelul de consum pentru ora următoare.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card"><div class="purpose-label"><span>02</span> PASUL 2</div><p>O pagină web preia estimarea și recomandă cum să folosim energia în ora următoare.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card"><div class="purpose-label"><span>03</span> PASUL 3</div><p>Un API permite aplicațiilor să afle în timp real recomandarea privind folosirea energiei electrice.</p></article>
+</div>
+</div>
+</main><main class="slide" id="slide-utilizatori" aria-label="Slide 4 din 24">
+<div class="purpose-wrap">
+<h1 class="problem-title">De cine poate fi folosit?</h1>
+<div class="purpose-steps">
+<article class="purpose-card audience-card"><div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M8 30 31 11l23 19v25H8V30Z" stroke="#52e0c3" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 55V38h13v17M16 31h30" stroke="#79c7f1" stroke-width="2.5" stroke-linecap="round"/><path d="m21 19 17-3 3 12-17 3-3-12Z" fill="#15394e" stroke="#52e0c3" stroke-width="2"/><path d="m29 18 3 12m-9-5 17-3" stroke="#52e0c3" stroke-width="1.5"/></svg></div><div class="purpose-label"><span>01</span> CONSUMATORI CASNICI</div><p>Pot automatiza trecerea la energia solară atunci când aceasta este disponibilă.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card audience-card"><div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M8 55V29l15 8V26l15 9V17h18v38H8Z" stroke="#79c7f1" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 45h5m8 0h5m8 0h5m8 0h3m-16-18 4-7 1 6 6-1-8 12 1-7-5 1Z" stroke="#52e0c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 10V5m8 5 3-4" stroke="#ffbd69" stroke-width="2" stroke-linecap="round"/></svg></div><div class="purpose-label"><span>02</span> COMPANII</div><p>Pot programa sistemele neesențiale să se suspende sau să intre în modul de economisire a energiei.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card audience-card"><div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="m7 25 25-14 25 14H7Z" stroke="#ffbd69" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 52h40M16 27v22m11-22v22m11-22v22m11-22v22" stroke="#79c7f1" stroke-width="2.5" stroke-linecap="round"/><path d="M9 57h46" stroke="#52e0c3" stroke-width="2.5" stroke-linecap="round"/><path d="M16 10 13 6m35 4 3-4m-19 0V2" stroke="#ffbd69" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="6" r="2" fill="#ffbd69"/><circle cx="51" cy="6" r="2" fill="#ffbd69"/></svg></div><div class="purpose-label"><span>03</span> INSTITUȚII</div><p>Pot automatiza iluminatul decorativ: iluminatul arhitectural, luminile de sărbători și altele.</p></article>
+</div>
+</div>
+</main><main class="slide" id="slide-why" aria-label="Slide 5 din 24">
+<div class="why-wrap">
+<h1 class="problem-title">De ce Machine Learning?</h1>
+<div class="why-layout">
+<div class="why-points">
+<article class="why-point"><span class="why-mark">01</span><div><h2>Se adaptează la date locale</h2><p>Abordarea poate fi recalibrată pentru seturi de date naționale sau regionale.</p></div></article>
+<article class="why-point"><span class="why-mark">02</span><div><h2>Îmbunătățește prognoza</h2><p>Pe setul testat, MAE a fost ≈113 MW: cu aproximativ 135 MW sub baseline-ul de 248 MW.</p></div></article>
+<article class="why-point"><span class="why-mark">03</span><div><h2>Ajută la planificarea consumului</h2><p>Prognoza poate ajuta la mutarea consumului flexibil în afara orelor de vârf.</p></div></article>
+</div>
+<aside class="savings-card">
+<div class="savings-label">SCENARIU FINANCIAR ILUSTRATIV</div>
+<p class="price-assumption">Preț presupus: <strong>100–700 € / MWh</strong></p>
+<div class="equation"><span class="eq-value">5 MWh / zi</span><span class="eq-op">×</span><span class="eq-value">365 zile</span><span class="eq-op">=</span><span class="eq-value eq-total">1.825 MWh / an</span></div>
+<div class="eq-multiply">× 100–700 € / MWh</div>
+<div class="eq-arrow" aria-hidden="true">↓</div>
+<div class="annual-range">182.500–1.277.500 € <small>/ an</small></div>
+<div class="million">≈ 1 milion € / an la un preț de aproximativ 548 € / MWh</div>
+<p class="savings-note">Valoare brută orientativă, nu economie garantată. Presupune că 5 MWh/zi sunt efectiv evitați sau mutați și evaluați la acest preț.</p>
+</aside>
+</div>
+</div>
+</main><main class="slide" id="slide-tip-problema" aria-label="Slide 6 din 24">
+<div class="purpose-wrap">
+<h1 class="problem-title">Tipul de problemă:</h1>
+<div class="purpose-steps">
+<article class="purpose-card"><div class="purpose-label"><span>01</span> MACHINE LEARNING CLASIC</div><p>Modelul învață tipare din exemple istorice și le folosește pentru estimări noi.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card"><div class="purpose-label"><span>02</span> FORECASTING</div><p>Folosim date ordonate în timp pentru a estima consumul din ora următoare.</p></article>
+<div class="purpose-arrow" aria-hidden="true">→</div>
+<article class="purpose-card"><div class="purpose-label"><span>03</span> REGRESIE</div><p>Rezultatul este o valoare numerică: consumul estimat, exprimat în MW pentru următorul interval orar.</p></article>
+</div>
+</div>
+</main><main class="slide" id="slide-sursa" aria-label="Slide 7 din 24">
+<div class="source-wrap">
+<h1 class="problem-title">Sursa datasetului</h1>
+<section class="source-card">
+<div class="source-main">
+<div class="source-eyebrow">SETUL DE DATE · KAGGLE</div>
+<h2>Hourly Electricity Consumption and Production</h2>
+<p>Date orare despre consumul total de electricitate din România și producția de energie, împărțită pe tipuri de surse.</p>
+<a class="source-link" href="https://www.kaggle.com/datasets/stefancomanita/hourly-electricity-consumption-and-production" target="_blank" rel="noopener noreferrer">Vezi datasetul pe Kaggle <span aria-hidden="true">↗</span></a>
+</div>
+<div class="source-meta">
+<div class="meta-item"><span class="meta-icon">A</span><div><small>AUTOR</small><strong>Stefan Comanita</strong></div></div>
+<div class="meta-item"><span class="meta-icon">CC0</span><div><small>LICENȚĂ</small><strong>CC0 · Public Domain</strong></div></div>
+</div>
+</section>
+</div>
+</main><main class="slide" id="slide-format" aria-label="Slide 8 din 24">
+<div class="format-wrap">
+<div class="format-heading"><h1 class="problem-title">Format dataset</h1><p class="format-summary">≈63.000 de înregistrări orare · 2019–2026</p></div>
+<figure class="format-figure"><img src="./resources/img/format-dataset.jpg" alt="Previzualizare tabelară a datasetului și distribuțiile coloanelor sale"><figcaption>Fiecare rând reprezintă o oră.</figcaption></figure>
+<div class="format-fields" aria-label="Coloanele datasetului">
+<div class="field-item"><strong>DateTime</strong><span>data și ora</span></div>
+<div class="field-item"><strong>Consumption</strong><span>consumul total</span></div>
+<div class="field-item"><strong>Production</strong><span>producția totală</span></div>
+<div class="field-item"><strong>Nuclear</strong><span>producție nucleară</span></div>
+<div class="field-item"><strong>Wind</strong><span>producție eoliană</span></div>
+<div class="field-item"><strong>Hydroelectric</strong><span>producție hidro</span></div>
+<div class="field-item"><strong>Oil and Gas</strong><span>producție din petrol și gaze</span></div>
+<div class="field-item"><strong>Coal</strong><span>producție pe bază de cărbune</span></div>
+<div class="field-item"><strong>Solar</strong><span>producție solară</span></div>
+<div class="field-item"><strong>Biomass</strong><span>producție din biomasă</span></div>
+</div>
+</div>
+</main><main class="slide" id="slide-consum-productie" aria-label="Slide 9 din 24">
+<div class="comparison-wrap">
+<div class="comparison-heading"><div class="distribution-heading"><h1 class="problem-title">Analiza datelor 1</h1><h2>Consum vs. producție</h2></div><div class="chart-legend" aria-label="Legendă grafic"><span><i class="legend-swatch production"></i>Production</span><span><i class="legend-swatch consumption"></i>Consumption</span></div></div>
+<figure class="comparison-figure"><img src="./resources/img/consum-vs-productie.jpg" alt="Grafic cu seriile orare de consum și producție a electricității din România între 2019 și 2026"><figcaption>Valorile orare ale consumului și producției, în MW.</figcaption></figure><div class="analysis-notes" aria-label="Observații din grafic"><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Consumul urcă și coboară de la un an la altul, cu niveluri în general mai ridicate iarna.</p><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Consumul și producția urmează evoluții similare de-a lungul timpului.</p></div>
+</div>
+</main><main class="slide" id="slide-distributie" aria-label="Slide 10 din 24">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Analiza datelor 2</h1><h2>Distribuția consumului total</h2></div>
+<figure class="comparison-figure"><img src="./resources/img/distributia-consumului.jpg" alt="Histogramă a consumului total de electricitate, cu frecvența orelor pe verticală și consumul în MW pe orizontală"><figcaption>Fiecare bară arată câte ore au avut un anumit nivel al consumului total.</figcaption></figure><div class="analysis-notes" aria-label="Observații din grafic"><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Cele mai multe înregistrări se află între 5.000 și 7.000 MW.</p><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Apar ocazional vârfuri mult peste nivelul obișnuit; valorile foarte joase sunt rare.</p></div>
+</div>
+</main><main class="slide" id="slide-heatmap" aria-label="Slide 11 din 24">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Analiza datelor 3</h1><h2>Nivelul consumului în funcție de oră și ziua săptămânii</h2></div>
+<figure class="comparison-figure"><img src="./resources/img/consum-ora-zi-saptamana.jpg" alt="Hartă de căldură a consumului mediu pe ore și zile ale săptămânii, cu valori mai ridicate în timpul zilei și în zilele lucrătoare"><figcaption>Culoarea indică nivelul mediu al consumului, în MW, pentru fiecare oră și zi a săptămânii.</figcaption></figure><div class="analysis-notes" aria-label="Observații din grafic"><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>În zilele lucrătoare, consumul mediu este mai ridicat decât în weekend.</p><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Vârfurile apar de obicei dimineața, în jurul orei 9, și seara, între 19:00 și 21:00.</p></div>
+</div>
+</main><main class="slide" id="slide-fluctuatie" aria-label="Slide 12 din 24">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Analiza datelor 4</h1><h2>Fluctuația nivelului de consum</h2></div>
+<figure class="comparison-figure"><img src="./resources/img/fluctuatia-consumului.jpg" alt="Grafic al mediilor lunare de consum din România între 2019 și 2026, cu variații de-a lungul perioadei"><figcaption>Media consumului pentru fiecare lună, în MW, arată cum s-a schimbat nivelul în timp.</figcaption></figure><div class="analysis-notes" aria-label="Observații din grafic"><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Nivelul consumului variază de la un an la altul.</p><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>În ultimii ani se văd creșteri la începutul verii, urmate de un nivel mai ridicat iarna.</p></div>
+</div>
+</main><main class="slide" id="slide-consum-lunar" aria-label="Slide 13 din 24">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Analiza datelor 5</h1><h2>Nivelul de consum lunar</h2></div>
+<figure class="comparison-figure"><img src="./resources/img/nivel-consum-lunar.jpg" alt="Grafic cu media consumului de electricitate pentru fiecare lună calendaristică, de la ianuarie la decembrie"><figcaption>Media consumului pentru fiecare lună calendaristică, calculată pe întreaga perioadă a datasetului.</figcaption></figure><div class="analysis-notes" aria-label="Observații din grafic"><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Iulie tinde să aibă un consum mediu mai ridicat decât iunie și august.</p><p class="analysis-note"><span class="note-mark" aria-hidden="true">•</span>Cele mai ridicate medii apar în decembrie, ianuarie și februarie.</p></div>
+</div>
+</main><main class="slide" id="slide-preprocesare" aria-label="Slide 14 din 24">
+<div class="prep-wrap">
+<h1 class="problem-title">Preprocesarea datelor</h1>
+<div class="prep-quality"><span class="prep-check">✓</span><p><strong>Datele au fost verificate pentru valori lipsă.</strong> Rândurile incomplete sau fără istoricul necesar nu sunt folosite la antrenare.</p></div>
+<h2 class="prep-subtitle">Feature engineering</h2>
+<div class="prep-feature-grid">
+<article class="prep-card"><div class="prep-card-title"><span>01</span><h2>Calendar</h2></div><ul><li><b>hour</b> — ora din zi</li><li><b>weekday</b> și <b>weekend</b> — zi lucrătoare sau weekend</li><li><b>month</b> — luna anului</li></ul></article>
+<article class="prep-card"><div class="prep-card-title"><span>02</span><h2>Ritmuri ciclice</h2></div><ul><li>hour sin/cos — surprinde ciclul de 24 de ore</li><li>weekday sin/cos — surprinde ciclul săptămânal</li><li>year sin/cos — surprinde ciclul anual și trecerea dintre ani</li></ul><p class="prep-example">Astfel, ora 23:00 este apropiată de 00:00.</p></article>
+<article class="prep-card"><div class="prep-card-title"><span>03</span><h2>Istoric recent</h2></div><ul><li>Laguri de consum: 1, 2, 3, 24, 48 și 168 de ore</li><li>Media și variația consumului pe ultimele 6, 24 și 168 de ore</li><li>Producția totală și sursele ei, cu decalaje de 1 și 24 de ore</li></ul></article>
+</div>
+<section class="prep-inputs" aria-label="Lista completă a celor 38 de features oferite modelului">
+<div class="prep-input-head"><h2>Features trimise la model</h2><span>38 features</span></div>
+<div class="prep-input-groups">
+<div><b>Cerere — laguri (6)</b><span><code>demand_lag_1h</code>, <code>demand_lag_2h</code>, <code>demand_lag_3h</code>, <code>demand_lag_24h</code>, <code>demand_lag_48h</code>, <code>demand_lag_168h</code></span></div>
+<div><b>Statistici mobile (6)</b><span><code>mean_6h</code>, <code>std_6h</code>, <code>mean_24h</code>, <code>std_24h</code>, <code>mean_168h</code>, <code>std_168h</code></span></div>
+<div class="prep-input-wide"><b>Producție — laguri 1h și 24h (16)</b><span><code>production_lag_1h</code>, <code>production_lag_24h</code>, <code>nuclear_lag_1h</code>, <code>nuclear_lag_24h</code>, <code>wind_lag_1h</code>, <code>wind_lag_24h</code>, <code>hydroelectric_lag_1h</code>, <code>hydroelectric_lag_24h</code>, <code>oil_and_gas_lag_1h</code>, <code>oil_and_gas_lag_24h</code>, <code>coal_lag_1h</code>, <code>coal_lag_24h</code>, <code>solar_lag_1h</code>, <code>solar_lag_24h</code>, <code>biomass_lag_1h</code>, <code>biomass_lag_24h</code></span></div>
+<div class="prep-input-wide"><b>Calendar și sezonalitate (10)</b><span><code>hour</code>, <code>weekday</code>, <code>month</code>, <code>weekend</code>, <code>hour_sin</code>, <code>hour_cos</code>, <code>weekday_sin</code>, <code>weekday_cos</code>, <code>year_sin</code>, <code>year_cos</code></span></div>
+</div>
+</section>
+<p class="prep-foot"><span>✓</span> Targetul este Consumption pentru ora următoare. Features folosesc doar informații disponibile înaintea prognozei, evitând scurgerea de date viitoare.</p>
+</div>
+</main><main class="slide" id="slide-split" aria-label="Slide 15 din 24">
+<div class="split-wrap">
+<h1 class="problem-title">Împărțirea datelor</h1>
+<div class="split-layout">
+<section class="split-card split-pie-card">
+<h2>Cum împărțim observațiile?</h2>
+<div class="pie-and-legend">
+<svg class="split-pie" viewBox="0 0 240 240" role="img" aria-label="Diagramă circulară: 70 la sută antrenare, 15 la sută validare și 15 la sută test">
+<path d="M120 120 L120 25 A95 95 0 1 1 29.7 149.3 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/>
+<path d="M120 120 L29.7 149.3 A95 95 0 0 1 43.1 64.1 Z" fill="#ffbd69" stroke="#081a27" stroke-width="3"/>
+<path d="M120 120 L43.1 64.1 A95 95 0 0 1 120 25 Z" fill="#79c7f1" stroke="#081a27" stroke-width="3"/>
+<text x="165" y="153" text-anchor="middle">70%</text><text x="62" y="111" text-anchor="middle">15%</text><text x="95" y="68" text-anchor="middle">15%</text>
+</svg>
+<div class="split-legend">
+<div><i class="split-color train"></i><span><b>Train</b><small>Modelul învață tiparele.</small></span></div>
+<div><i class="split-color validation"></i><span><b>Validation</b><small>Alegem și ajustăm modelul.</small></span></div>
+<div><i class="split-color test"></i><span><b>Test</b><small>Evaluarea finală, pe date nevăzute.</small></span></div>
+</div>
+</div>
+</section>
+<section class="split-card split-time-card">
+<h2>Păstrăm ordinea în timp</h2>
+<div class="time-labels"><span>Mai vechi</span><span>Mai nou</span></div>
+<div class="timebar" role="img" aria-label="Datele sunt împărțite cronologic: primele 70 la sută pentru antrenare, următoarele 15 la sută pentru validare și ultimele 15 la sută pentru test">
+<div class="time-segment train"><b>70%</b><span>Train</span></div><div class="time-segment validation"><b>15%</b><span>Validation</span></div><div class="time-segment test"><b>15%</b><span>Test</span></div>
+</div>
+<div class="time-arrow"><span></span><i aria-hidden="true">→</i></div>
+<p class="split-note">Modelul învață din trecut; apoi îl verificăm pe perioade tot mai recente. Nu amestecăm orele aleatoriu.</p>
+</section>
+</div>
+</div>
+</main><main class="slide" id="slide-modele" aria-label="Slide 16 din 24">
+<div class="models-wrap">
+<h1 class="problem-title">Modele alese</h1>
+<div class="model-grid">
+<article class="model-card"><div class="model-heading"><span>01</span><h2>XGBoost</h2></div><p>Construiește arbori secvențial și folosește regularizare pentru a modela tipare neliniare în date tabulare.</p></article>
+<article class="model-card"><div class="model-heading"><span>02</span><h2>Extra Trees</h2></div><p>Combină arbori cu praguri de separare aleatorii; media predicțiilor reduce variația modelului.</p></article>
+<article class="model-card"><div class="model-heading"><span>03</span><h2>HistGradientBoosting</h2></div><p>Grupează valorile în intervale și construiește arbori de boosting eficient pe seturi mari.</p></article>
+<article class="model-card"><div class="model-heading"><span>04</span><h2>LightGBM</h2></div><p>Folosește boosting pe histograme și dezvoltă frunza cu cel mai mare câștig pentru învățare eficientă.</p></article>
+</div>
+</div>
+</main><main class="slide" id="slide-train-xgb" aria-label="Slide 17 din 24"><div class="code-slide-wrap"><h1 class="problem-title">Train model A: XGBoost</h1><p class="code-intro">Antrenare pe Train; evaluare și progres urmărite pe Validation.</p><pre class="model-code"><code><span class="cm"># Parametrii principali ai modelului</span>
+xgb_params = dict(
+    <span class="arg">n_estimators</span>=<span class="syntax-number">500</span>, <span class="arg">max_depth</span>=<span class="syntax-number">7</span>,
+    <span class="arg">learning_rate</span>=<span class="syntax-number">0.04</span>, <span class="arg">subsample</span>=<span class="syntax-number">0.85</span>,
+    <span class="arg">colsample_bytree</span>=<span class="syntax-number">0.9</span>, <span class="arg">reg_lambda</span>=<span class="syntax-number">1.5</span>,
+    <span class="arg">objective</span>=<span class="str">"reg:squarederror"</span>, <span class="arg">eval_metric</span>=<span class="str">"rmse"</span>,
+    <span class="arg">tree_method</span>=<span class="str">"hist"</span>, <span class="arg">n_jobs</span>=-<span class="syntax-number">1</span>,
+    <span class="arg">random_state</span>=RANDOM_STATE
+)
+xgb = <span class="fn">XGBRegressor</span>(**xgb_params)
+xgb.<span class="fn">fit</span>(Xtr, ytr, eval_set=[(Xtr, ytr), (Xv, yv)], verbose=False)
+xp = xgb.<span class="fn">predict</span>(Xv)
+xm = <span class="fn">score</span>(yv, xp)</code></pre></div></main>
+<main class="slide" id="slide-train-extra" aria-label="Slide 18 din 24"><div class="code-slide-wrap"><h1 class="problem-title">Train model B: Extra Trees</h1><p class="code-intro">Antrenăm mai mulți arbori aleatorizați și evaluăm media lor pe Validation.</p><pre class="model-code"><code><span class="cm"># Configurarea și antrenarea modelului</span>
+et_params = dict(
+    <span class="arg">n_estimators</span>=<span class="syntax-number">350</span>, <span class="arg">min_samples_leaf</span>=<span class="syntax-number">2</span>,
+    <span class="arg">max_features</span>=<span class="syntax-number">0.9</span>, <span class="arg">n_jobs</span>=-<span class="syntax-number">1</span>,
+    <span class="arg">random_state</span>=RANDOM_STATE
+)
+et = <span class="fn">ExtraTreesRegressor</span>(**et_params)
+et.<span class="fn">fit</span>(Xtr, ytr)
+ep = et.<span class="fn">predict</span>(Xv)
+em = <span class="fn">score</span>(yv, ep)</code></pre></div></main>
+<main class="slide" id="slide-train-hgb" aria-label="Slide 19 din 24"><div class="code-slide-wrap"><h1 class="problem-title">Train model C: HistGradientBoosting</h1><p class="code-intro">Boosting-ul adaugă arbori în secvență; performanța se verifică pe Validation.</p><pre class="model-code"><code><span class="cm"># Setările modelului și evaluarea pe Validation</span>
+hgb_params = dict(
+    <span class="arg">max_iter</span>=<span class="syntax-number">300</span>, <span class="arg">learning_rate</span>=<span class="syntax-number">0.05</span>,
+    <span class="arg">max_leaf_nodes</span>=<span class="syntax-number">63</span>, <span class="arg">l2_regularization</span>=<span class="syntax-number">1.0</span>,
+    <span class="arg">early_stopping</span>=False, <span class="arg">random_state</span>=RANDOM_STATE
+)
+hgb = <span class="fn">HistGradientBoostingRegressor</span>(**hgb_params)
+hgb.<span class="fn">fit</span>(Xtr, ytr)
+hp = hgb.<span class="fn">predict</span>(Xv)
+hm = <span class="fn">score</span>(yv, hp)</code></pre></div></main>
+<main class="slide" id="slide-train-lightgbm" aria-label="Slide 20 din 24"><div class="code-slide-wrap"><h1 class="problem-title">Train model D: LightGBM</h1><p class="code-intro">Un model gradient boosting separat, antrenat pe Train și evaluat pe Validation.</p><pre class="model-code"><code><span class="cm"># Parametrii principali ai LightGBM</span>
+lgbm_params = dict(
+    <span class="arg">n_estimators</span>=<span class="syntax-number">500</span>, <span class="arg">learning_rate</span>=<span class="syntax-number">0.04</span>,
+    <span class="arg">num_leaves</span>=<span class="syntax-number">31</span>, <span class="arg">max_depth</span>=-<span class="syntax-number">1</span>,
+    <span class="arg">min_child_samples</span>=<span class="syntax-number">20</span>, <span class="arg">subsample</span>=<span class="syntax-number">0.85</span>,
+    <span class="arg">subsample_freq</span>=<span class="syntax-number">1</span>, <span class="arg">colsample_bytree</span>=<span class="syntax-number">0.9</span>,
+    <span class="arg">reg_lambda</span>=<span class="syntax-number">1.5</span>, <span class="arg">objective</span>=<span class="str">"regression"</span>,
+    <span class="arg">n_jobs</span>=-<span class="syntax-number">1</span>, <span class="arg">random_state</span>=RANDOM_STATE,
+    <span class="arg">verbosity</span>=-<span class="syntax-number">1</span>
+)
+lgbm = <span class="fn">LGBMRegressor</span>(**lgbm_params)
+lgbm.<span class="fn">fit</span>(Xtr, ytr)
+lp = lgbm.<span class="fn">predict</span>(Xv)
+lm = <span class="fn">score</span>(yv, lp)</code></pre></div></main><main class="slide" id="slide-finetune" aria-label="Slide 21 din 24">
+<div class="fine-wrap">
+<h1 class="problem-title">Fine tune</h1>
+<p class="fine-intro">Comparam variante de parametri pe setul de validare, folosind MAE, RMSE și R².</p>
+<div class="fine-layout">
+<figure class="fine-figure"><img src="./resources/img/rezultate-finetuning.jpg" alt="Tabel cu scorurile MAE, RMSE și R pătrat pentru două variante fine-tuned din fiecare model A, B, C și D"><figcaption>Rezultatele celor două variante testate pentru fiecare model.</figcaption></figure>
+<aside class="fine-legend" aria-label="Legenda modelelor">
+<h2>Legendă</h2>
+<div><span class="fine-letter a">A</span><p><strong>XGBoost</strong><small>Boosting cu regularizare</small></p></div>
+<div><span class="fine-letter b">B</span><p><strong>Extra Trees</strong><small>Ensemble de arbori aleatorizați</small></p></div>
+<div><span class="fine-letter c">C</span><p><strong>HistGradientBoosting</strong><small>Boosting cu arbori și histograme</small></p></div>
+<div><span class="fine-letter d">D</span><p><strong>LightGBM</strong><small>Gradient boosting eficient</small></p></div>
+</aside>
+</div>
+</div>
+</main><main class="slide" id="slide-rezultate-validare" aria-label="Slide 22 din 24">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Rezultate validare</h1><h2>Rezultatele modelelor pe set-ul de validare sunt ordonate după MAE</h2></div>
+<figure class="comparison-figure"><img src="./resources/img/rezultate-validare.jpg" alt="Tabelul scorurilor de validare pentru modelele tuned și originale, plus baseline-uri, ordonat după MAE"><figcaption>Pe setul de validare, Tuned D — LightGBM are cel mai mic MAE din tabel.</figcaption></figure>
+</div>
+</main><main class="slide" id="slide-refit" aria-label="Slide 23 din 24">
+<div class="split-wrap">
+<h1 class="problem-title">Refit modelului final: LightGBM</h1>
+<div class="split-layout">
+<section class="split-card split-pie-card">
+<h2>Datele folosite pentru refit și test</h2>
+<div class="pie-and-legend">
+<svg class="split-pie" viewBox="0 0 240 240" role="img" aria-label="Diagramă circulară: 70 la sută train și 15 la sută validation, ambele verzi și reunite la refit; 15 la sută test, albastru">
+<path d="M120 120 L120 25 A95 95 0 1 1 29.7 149.3 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/>
+<path d="M120 120 L29.7 149.3 A95 95 0 0 1 43.1 64.1 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/>
+<path d="M120 120 L43.1 64.1 A95 95 0 0 1 120 25 Z" fill="#79c7f1" stroke="#081a27" stroke-width="3"/>
+<text x="165" y="153" text-anchor="middle">70%</text><text x="62" y="111" text-anchor="middle">15%</text><text x="95" y="68" text-anchor="middle">15%</text>
+</svg>
+<div class="split-legend">
+<div><i class="split-color train"></i><span><b>Train · 70%</b><small>Folosit la antrenarea inițială.</small></span></div>
+<div><i class="split-color refit-green"></i><span><b>Validation · 15%</b><small>Adăugat la refit după alegerea modelului.</small></span></div>
+<div><i class="split-color test"></i><span><b>Test · 15%</b><small>Rămâne separat pentru evaluarea finală.</small></span></div>
+</div>
+</div>
+</section>
+<section class="split-card refit-explanation">
+<h2>Refit înainte de test</h2>
+<div class="refit-equation"><strong>70%</strong><span>+</span><strong>15%</strong><span>=</span><strong>85%</strong></div>
+<p>Modelul LightGBM final face train pe datele de Train plus cele de Validation.</p>
+<p class="split-note">Setul Test nu intră în antrenare; îl folosim doar pentru scorul final.</p>
+</section>
+</div>
+</div>
+</main><main class="slide" id="slide-rezultate-test" aria-label="Slide 24 din 25">
+<div class="comparison-wrap">
+<div class="distribution-heading"><h1 class="problem-title">Rezultate finale pe datele de test</h1></div>
+<figure class="comparison-figure final-test-figure"><img src="./resources/img/rezultate-finale-test.jpg" alt="Tabelul scorurilor finale pe setul de test: Tuned D LightGBM comparat cu trei baseline-uri, după MAE, RMSE și R pătrat"><figcaption>Tuned D — LightGBM este comparat cu baseline-urile pe date nevăzute în timpul antrenării.</figcaption></figure>
+<div class="final-metrics" aria-label="Metrici finale pe setul de test"><div class="final-metric"><span>MAE</span><strong>113.9 <small>MW</small></strong></div><div class="final-metric"><span>RMSE</span><strong>194.2 <small>MW</small></strong></div><div class="final-metric"><span>R²</span><strong>0.97</strong></div></div>
+</div>
+</main>
+<main class="slide" id="slide-predictie-finala" aria-label="Slide 25 din 25"><div class="forecast-final-wrap"><div class="distribution-heading"><h1 class="problem-title">Predicție finală</h1></div><div class="forecast-summary"><section class="forecast-card forecast-training"><div class="forecast-pie-title">Modelul final este antrenat pe toate datele disponibile pentru o prognoză mai precisă</div><svg class="forecast-pie" viewBox="0 0 240 240" role="img" aria-label="Toate datele disponibile sunt folosite la antrenarea modelului final; reprezentare cu segmentele 70, 15 și 15 la sută, toate verzi"><path d="M120 120 L120 25 A95 95 0 1 1 29.7 149.3 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/><path d="M120 120 L29.7 149.3 A95 95 0 0 1 43.1 64.1 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/><path d="M120 120 L43.1 64.1 A95 95 0 0 1 120 25 Z" fill="#52e0c3" stroke="#081a27" stroke-width="3"/><text x="165" y="153" text-anchor="middle">70%</text><text x="62" y="111" text-anchor="middle">15%</text><text x="95" y="68" text-anchor="middle">15%</text></svg></section><section class="forecast-card forecast-result"><span>Consum estimat</span><strong>5378 <small>MW</small></strong><p>pentru următoarea oră</p></section></div><figure class="forecast-chart"><img src="./resources/img/predictie-finala.jpg" alt="Grafic cu consumul observat și prognoza pentru următoarea oră, estimată la 5378 MW, cu interval de eroare"><figcaption>Consumul observat și estimarea pentru intervalul orar următor.</figcaption></figure></div></main><nav class="nav" aria-label="Navigare prezentare">
+<button id="previous" type="button" aria-label="Slide-ul precedent" disabled>‹</button>
+<div class="progressbox"><div class="track" role="progressbar" aria-label="Progresul prezentării" aria-valuemin="1" aria-valuemax="25" aria-valuenow="1"><div class="fill" id="fill" style="width:4.167%"></div></div></div>
+<div class="pagination" aria-label="Paginarea slide-urilor"><button class="page-number active" type="button" data-page="0" aria-label="Mergi la slide 1" aria-current="page">1</button><button class="page-number" type="button" data-page="1" aria-label="Mergi la slide 2">2</button><button class="page-number" type="button" data-page="2" aria-label="Mergi la slide 3">3</button><button class="page-number" type="button" data-page="3" aria-label="Mergi la slide 4">4</button><button class="page-number" type="button" data-page="4" aria-label="Mergi la slide 5">5</button><button class="page-number" type="button" data-page="5" aria-label="Mergi la slide 6">6</button><button class="page-number" type="button" data-page="6" aria-label="Mergi la slide 7">7</button><button class="page-number" type="button" data-page="7" aria-label="Mergi la slide 8">8</button><button class="page-number" type="button" data-page="8" aria-label="Mergi la slide 9">9</button><button class="page-number" type="button" data-page="9" aria-label="Mergi la slide 10">10</button><button class="page-number" type="button" data-page="10" aria-label="Mergi la slide 11">11</button><button class="page-number" type="button" data-page="11" aria-label="Mergi la slide 12">12</button><button class="page-number" type="button" data-page="12" aria-label="Mergi la slide 13">13</button><button class="page-number" type="button" data-page="13" aria-label="Mergi la slide 14">14</button><button class="page-number" type="button" data-page="14" aria-label="Mergi la slide 15">15</button><button class="page-number" type="button" data-page="15" aria-label="Mergi la slide 16">16</button><button class="page-number" type="button" data-page="16" aria-label="Mergi la slide 17">17</button><button class="page-number" type="button" data-page="17" aria-label="Mergi la slide 18">18</button><button class="page-number" type="button" data-page="18" aria-label="Mergi la slide 19">19</button><button class="page-number" type="button" data-page="19" aria-label="Mergi la slide 20">20</button><button class="page-number" type="button" data-page="20" aria-label="Mergi la slide 21">21</button><button class="page-number" type="button" data-page="21" aria-label="Mergi la slide 22">22</button><button class="page-number" type="button" data-page="22" aria-label="Mergi la slide 23">23</button><button class="page-number" type="button" data-page="23" aria-label="Mergi la slide 24">24</button><button class="page-number" type="button" data-page="24" aria-label="Mergi la slide 25">25</button></div><span class="count" id="count" aria-live="polite">1 / 24</span>
+<button id="next" type="button" aria-label="Slide-ul următor">›</button>
+</nav>
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const previous=document.getElementById('previous');
+const next=document.getElementById('next');
+const count=document.getElementById('count');
+const fill=document.getElementById('fill');
+const track=document.querySelector('[role="progressbar"]');
+const hint=document.getElementById('navhint');
+const pageNumbers=Array.from(document.querySelectorAll('.page-number'));
+const presentationTimer=document.getElementById('presentation-timer');
+const presentationDeadline=Date.now()+15*60*1000;
+function updatePresentationTimer(){
+  const secondsLeft=Math.max(0,Math.ceil((presentationDeadline-Date.now())/1000));
+  const minutes=String(Math.floor(secondsLeft/60)).padStart(2,'0');
+  const seconds=String(secondsLeft%60).padStart(2,'0');
+  presentationTimer.textContent=`${minutes}:${seconds}`;
+  if(secondsLeft===0) clearInterval(presentationTimerInterval);
+}
+updatePresentationTimer();
+const presentationTimerInterval=setInterval(updatePresentationTimer,250);
+let current=0;
+function showSlide(index){
+  current=Math.max(0,Math.min(slides.length-1,index));
+  slides.forEach((item,i)=>{const active=i===current;item.classList.toggle('active',active);item.setAttribute('aria-hidden',String(!active));});
+  previous.disabled=current===0;
+  next.disabled=current===slides.length-1;
+  count.textContent=`${current+1} / ${slides.length}`;
+  fill.style.width=`${((current+1)/slides.length)*100}%`;
+  track.setAttribute('aria-valuenow',String(current+1));
+  pageNumbers.forEach((button,index)=>{const active=index===current;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+  const slideTitles=['Prognoza consumului','Problema','Scopul proiectului','De cine poate fi folosit?','De ce Machine Learning?','Tipul de problemă','Sursa datasetului','Format dataset','Analiza consum vs producție','Analiza datelor 2','Analiza datelor 3','Analiza datelor 4','Analiza datelor 5','Preprocesarea datelor','Împărțirea datelor','Modele alese','Train model A: XGBoost','Train model B: Extra Trees','Train model C: HistGradientBoosting','Train model D: LightGBM','Fine tune','Rezultate validare','Refit modelului final: LightGBM','Rezultate finale pe datele de test','Predicție finală'];
+  document.title=`Slide ${current+1} · ${slideTitles[current]}`;
+}
+previous.addEventListener('click',()=>showSlide(current-1));
+next.addEventListener('click',()=>showSlide(current+1));
+pageNumbers.forEach(button=>button.addEventListener('click',()=>showSlide(Number(button.dataset.page))));
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowRight'||event.key==='PageDown'||event.key===' '){event.preventDefault();showSlide(current+1);}
+  if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();showSlide(current-1);}
+  if(event.key==='Home')showSlide(0);
+  if(event.key==='End')showSlide(slides.length-1);
+});
+showSlide(0);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

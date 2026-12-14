@@ -1,0 +1,8 @@
+ipykernel
+nbconvert
+numpy
+pandas
+matplotlib
+scikit-learn
+xgboost
+lightgbm

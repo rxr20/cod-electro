@@ -1,0 +1,53 @@
+{
+  "consumptionSteps": {
+    "green": 5500,
+    "yellow": 6500,
+    "orange": 8000
+  },
+  "statusCodes": {
+    "green": {
+      "code": "Cod Verde",
+      "subtitle": "Consum scăzut de energie electrică",
+      "recommendation": "Consumul estimat se încadrează în parametrii normali. Poți folosi energia electrică în mod obișnuit.",
+      "colors": {
+        "bg": "#e8f5e9",
+        "border": "#c6e7c9",
+        "ink": "#188038",
+        "accent": "#eff7f0"
+      }
+    },
+    "yellow": {
+      "code": "Cod Galben",
+      "subtitle": "Consum normal de energie electrică",
+      "recommendation": "Recomandăm utilizarea moderată a energiei electrice și reducerea folosirii funcțiilor și sistemelor mai puțin importante.",
+      "colors": {
+        "bg": "#fef7e0",
+        "border": "#f3e3a5",
+        "ink": "#9a6700",
+        "accent": "#fcf8ed"
+      }
+    },
+    "orange": {
+      "code": "Cod Portocaliu",
+      "subtitle": "Consum ridicat de energie electrică",
+      "recommendation": "Recomandăm reducerea consumului și amânarea folosirii funcțiilor și sistemelor care nu sunt esențiale.",
+      "colors": {
+        "bg": "#fff3e0",
+        "border": "#f6d2a8",
+        "ink": "#b85c00",
+        "accent": "#fff5eb"
+      }
+    },
+    "red": {
+      "code": "Cod Roșu",
+      "subtitle": "Consum foarte ridicat de energie electrică",
+      "recommendation": "Recomandăm evitarea, pe cât posibil, a funcțiilor și sistemelor care nu sunt esențiale.",
+      "colors": {
+        "bg": "#fce8e6",
+        "border": "#f4c7c3",
+        "ink": "#c5221f",
+        "accent": "#fbefee"
+      }
+    }
+  }
+}
