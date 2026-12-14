@@ -15,7 +15,7 @@ flowchart LR
     A[Hourly public dataset] --> B[Build time-aware features]
     B --> C[Train and compare models]
     C --> D[Forecast consumption]
-    D --> E[Status page and JSON API]
+    D --> E[Status & API]
 ```
 
 ## Dataset
